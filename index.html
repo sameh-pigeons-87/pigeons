@@ -63,7 +63,7 @@ function newPair(id){return {id,name:'',photo:'',eggs:[]}}
 function blank(){const b={v:2,pairs:[newPair(1)]};b.pairs[0].eggs.push({laid:'2026-12-01'});return b}
 function normalize(){
   if(S.eggs&&!S.pairs){S={pairs:[Object.assign(newPair(1),{eggs:S.eggs})]}}
-  S.pairs=(S.pairs||[]).map(p=>({id:p.id,name:p.name||'',photo:p.photo||'',color:p.color||'',sex:p.sex||'',mate:p.mate||'',notes:p.notes||'',eggs:p.eggs||[]}));
+  S.pairs=(S.pairs||[]).map(p=>({id:p.id,name:p.name||'',photo:p.photo||'',color:p.color||'',sex:p.sex||'',mate:p.mate||'',notes:p.notes||'',second:p.second||'',cchk:!!p.cchk,cfert:!!p.cfert,chat:!!p.chat,eggs:p.eggs||[]}));
   if(!S.v){const keep=S.pairs.filter(p=>p.name||p.photo||p.eggs.length);S.pairs=keep.length?keep:[newPair(1)];S.v=2}
 }
 function nextId(){return S.pairs.reduce((m,p)=>Math.max(m,p.id),0)+1}
@@ -78,15 +78,15 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function pname(p){return p.name||('الزوج '+(S.pairs.indexOf(p)+1))}
 function render(){
   const t=today();let due=[];
-  S.pairs.forEach(p=>p.eggs.forEach((e,i)=>{
-    if(e.hatched||e.dead)return;
-    const ck=addDays(e.laid,CHECK),h1=addDays(e.laid,HATCH_MIN),h2=addDays(e.laid,HATCH_LIKELY),h3=addDays(e.laid,HATCH_MAX);
-    if(!e.checked&&ck===t)due.push(pname(p)+': النهارده كشف التخصيب');
-    if(!e.checked&&diff(ck,t)>0&&diff(ck,t)<=3)due.push(pname(p)+': كشف التخصيب متأخر (كان '+fmt(ck)+')');
+  S.pairs.forEach(p=>{
+    if(!p.second||p.chat)return;
+    const ck=addDays(p.second,CHECK),h1=addDays(p.second,HATCH_MIN),h2=addDays(p.second,HATCH_LIKELY),h3=addDays(p.second,HATCH_MAX);
+    if(!p.cchk&&ck===t)due.push(pname(p)+': النهارده كشف التخصيب');
+    if(!p.cchk&&diff(ck,t)>0&&diff(ck,t)<=3)due.push(pname(p)+': كشف التخصيب متأخر (كان '+fmt(ck)+')');
     if(t>=h1&&t<=h3)due.push(pname(p)+': وقت الفقس (المتوقع '+fmt(h2)+')');
-  }));
+  });
   $('#due').innerHTML=due.length?'<div class="card due"><b>النهارده:</b><br>'+due.map(esc).join('<br>')+'</div>':'';
-  const grid=()=>'<h2 style="margin:4px 4px 8px">حمامي</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">'+S.pairs.map((p,n)=>{const act=p.eggs.filter(e=>!e.hatched&&!e.dead).length;return `<div data-act="open" data-id2="${p.id}" style="position:relative;background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 1px 4px #0002"><div data-act="noop" style="position:absolute;top:6px;left:6px;right:6px;z-index:2;display:flex;gap:6px"><label data-act="noop" style="background:#2f6f5eee;color:#fff;border-radius:18px;padding:6px 10px;font-size:15px;cursor:pointer">📷<input type="file" accept="image/*" capture="environment" data-act="gphoto" data-pid="${p.id}" hidden></label><label data-act="noop" style="background:#2f6f5eee;color:#fff;border-radius:18px;padding:6px 10px;font-size:15px;cursor:pointer">🖼️<input type="file" accept="image/*" data-act="gphoto" data-pid="${p.id}" hidden></label></div>${p.photo?`<img src="${p.photo}" style="width:100%;height:110px;object-fit:cover;display:block">`:'<div style="height:110px;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:44px">🕊️</div>'}<div style="background:#2f6f5e;color:#fff;text-align:center;padding:4px;font-size:15px">${esc(pname(p))}</div><div class="small" style="text-align:center;padding:2px">${act?'🥚 '+act+' بيض نشط':'—'}</div></div>`}).join('')+'</div><div class="card" style="margin-top:12px"><button data-act="addpair" style="width:100%">+ أضف حمامة</button></div>';
+  const grid=()=>'<h2 style="margin:4px 4px 8px">حمامي</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">'+S.pairs.map((p,n)=>{const act=(p.second&&!p.chat)?1:0;return `<div data-act="open" data-id2="${p.id}" style="position:relative;background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 1px 4px #0002"><div data-act="noop" style="position:absolute;top:6px;left:6px;right:6px;z-index:2;display:flex;gap:6px"><label data-act="noop" style="background:#2f6f5eee;color:#fff;border-radius:18px;padding:6px 10px;font-size:15px;cursor:pointer">📷<input type="file" accept="image/*" capture="environment" data-act="gphoto" data-pid="${p.id}" hidden></label><label data-act="noop" style="background:#2f6f5eee;color:#fff;border-radius:18px;padding:6px 10px;font-size:15px;cursor:pointer">🖼️<input type="file" accept="image/*" data-act="gphoto" data-pid="${p.id}" hidden></label></div>${p.photo?`<img src="${p.photo}" style="width:100%;height:110px;object-fit:cover;display:block">`:'<div style="height:110px;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:44px">🕊️</div>'}<div style="background:#2f6f5e;color:#fff;text-align:center;padding:4px;font-size:15px">${esc(pname(p))}</div><div class="small" style="text-align:center;padding:2px">${act?'🥚 فقس '+fmt(addDays(p.second,HATCH_LIKELY)):'—'}</div></div>`}).join('')+'</div><div class="card" style="margin-top:12px"><button data-act="addpair" style="width:100%">+ أضف حمامة</button></div>';
   const list=VIEW==null?[]:S.pairs.filter(p=>p.id===VIEW);
   if(VIEW!=null&&!list.length)VIEW=null;
   $('#pairs').innerHTML=(VIEW==null?grid():'<div class="card"><button class="sec" data-act="back">← رجوع لحمامي</button></div>')+list.map((p,n)=>`
@@ -100,19 +100,10 @@ function render(){
  </div>
  <div class="row" style="margin-top:8px"><input data-act="f-color" placeholder="اللون" value="${esc(p.color)}" style="flex:1;min-width:110px"><select data-act="f-sex" style="flex:1;min-width:110px"><option value="">ذكر ولا أنثى؟</option><option value="ذكر" ${p.sex==='ذكر'?'selected':''}>ذكر</option><option value="أنثى" ${p.sex==='أنثى'?'selected':''}>أنثى</option></select></div>
  <input data-act="f-mate" placeholder="متزاوجة مع مين" value="${esc(p.mate)}" style="width:100%;margin-top:6px"><input data-act="f-notes" placeholder="ملاحظات" value="${esc(p.notes)}" style="width:100%;margin-top:6px">
- ${(()=>{const a=p.eggs.filter(e=>!e.hatched&&!e.dead);if(!a.length)return '';const e=a[a.length-1];return `<div class="due" style="margin-top:10px;padding:8px;border-radius:10px"><b>تاريخ أول بيضة:</b> ${fmt(a[0].laid)}<br><b>كشف التخصيب:</b> ${fmt(addDays(e.laid,CHECK))}<br><b>الفقس المتوقع:</b> ${fmt(addDays(e.laid,HATCH_LIKELY))}<br><b>عدد البيض النشط:</b> ${a.length}</div>`})()}
+ <div class="due" style="margin-top:10px;padding:8px;border-radius:10px"><b>تاريخ البيضة التانية</b> (الحساب بيبدأ منها):<div class="row" style="margin:6px 0"><input type="date" data-act="f-second" value="${p.second}"></div>${p.second?`<b>كشف التخصيب:</b> ${fmt(addDays(p.second,CHECK))}<br><b>الفقس المتوقع:</b> ${fmt(addDays(p.second,HATCH_LIKELY))} (من ${fmt(addDays(p.second,HATCH_MIN))} لـ ${fmt(addDays(p.second,HATCH_MAX))})<div class="row" style="margin-top:6px"><label><input type="checkbox" data-act="c-cchk" ${p.cchk?'checked':''}> اتكشف عليها</label><label><input type="checkbox" data-act="c-cfert" ${p.cfert?'checked':''}> مخصبة</label><label><input type="checkbox" data-act="c-chat" ${p.chat?'checked':''}> فقست / خلصت</label></div>`:'<span class="small">اكتب تاريخ البيضة التانية وهتظهر مواعيد الكشف والفقس.</span>'}</div>
  <h2>البيض</h2>
- ${p.eggs.map((e,i)=>{const ck=addDays(e.laid,CHECK);return `<div class="egg">
-  <b>بيضة ${i+1}</b> اتبيّضت ${fmt(e.laid)}
-  <div style="margin-top:4px"><b>كشف التخصيب:</b> ${fmt(ck)}<br><b>الفقس:</b> من ${fmt(addDays(e.laid,HATCH_MIN))} لـ ${fmt(addDays(e.laid,HATCH_MAX))}، غالباً ${fmt(addDays(e.laid,HATCH_LIKELY))}</div>
-  <div class="row" style="margin-top:4px">
-   <label><input type="checkbox" data-act="checked" data-i="${i}" ${e.checked?'checked':''}> اتكشف عليها</label>
-   <label><input type="checkbox" data-act="fert" data-i="${i}" ${e.fert?'checked':''}> مخصبة</label>
-   <label><input type="checkbox" data-act="hatched" data-i="${i}" ${e.hatched?'checked':''}> فقست</label>
-   <label><input type="checkbox" data-act="dead" data-i="${i}" ${e.dead?'checked':''}> فسدت</label>
-   <button class="del" data-act="delegg" data-i="${i}">حذف</button>
-  </div></div>`}).join('')||'<div class="small">لسه مفيش بيض</div>'}
- <div class="small" style="margin-top:8px">تاريخ آخر بيضة (اختار اليوم وهيتحسب الكشف والفقس لوحده):</div><div class="row"><input type="date" data-role="laid" value="${t}"><button data-act="addegg">احسب وسجّل</button></div>
+ ${p.eggs.map((e,i)=>`<div class="egg"><b>بيضة ${i+1}</b> اتبيّضت ${fmt(e.laid)} <button class="del" data-act="delegg" data-i="${i}">حذف</button></div>`).join('')||'<div class="small">لسه مفيش بيض مسجل</div>'}
+ <div class="small" style="margin-top:8px">سجّل بيضة (للسجل بس، الحساب من تاريخ البيضة التانية فوق):</div><div class="row"><input type="date" data-role="laid" value="${t}"><button data-act="addegg">سجّل</button></div>
  <div class="row" style="margin-top:10px"><button data-act="icsone">أضف تنبيهات الحمامة دي للتقويم</button><button class="del" data-act="delpair">حذف</button></div>
 </div>`).join('');
 }
@@ -123,8 +114,8 @@ document.addEventListener('change',async e=>{
   const p=S.pairs.find(x=>x.id==card.dataset.id),i=+el.dataset.i;
   if(act==='photo'&&el.files[0]){try{p.photo=await shrink(el.files[0]);await save();render()}catch(_){flash('الصورة مش اتفتحت')}return}
   if(act==='name'){p.name=el.value.trim();await save();return}
-  if(act.startsWith('f-')){p[act.slice(2)]=el.value.trim();await save();return}
-  if(['checked','fert','hatched','dead'].includes(act)){p.eggs[i][act]=el.checked;await save();render()}
+  if(act.startsWith('f-')){p[act.slice(2)]=el.value.trim();await save();if(act==='f-second')render();return}
+  if(act.startsWith('c-')){p[act.slice(2)]=el.checked;await save();render();return}
 });
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
@@ -143,11 +134,11 @@ document.addEventListener('click',async e=>{
 function ics(only){
   const ev=[];const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const add=(uid,date,title,desc)=>{const d=date.replace(/-/g,'');ev.push(['BEGIN:VEVENT','UID:'+uid+'@pigeons','DTSTAMP:'+stamp,'DTSTART:'+d+'T090000','DTEND:'+d+'T093000','SUMMARY:'+title,'DESCRIPTION:'+desc,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:-PT0M','END:VALARM','END:VEVENT'].join('\r\n'))};
-  S.pairs.filter(p=>only==null||p.id===only).forEach(p=>p.eggs.forEach((e,i)=>{
-    if(e.hatched||e.dead)return;const n=pname(p),t=today();
-    const ck=addDays(e.laid,CHECK);if(!e.checked&&ck>=t)add(`ck-${p.id}-${e.laid}`,ck,'🕊️ كشف التخصيب: '+n,'بيضة '+fmt(e.laid));
-    [[HATCH_MIN,'بداية الفقس'],[HATCH_LIKELY,'الفقس غالباً النهارده'],[HATCH_MAX,'آخر يوم متوقع للفقس']].forEach(([k,l])=>{const d=addDays(e.laid,k);if(d>=t)add(`h${k}-${p.id}-${e.laid}`,d,'🐣 '+l+': '+n,'بيضة '+fmt(e.laid))});
-  }));
+  S.pairs.filter(p=>only==null||p.id===only).forEach(p=>{
+    if(!p.second||p.chat)return;const n=pname(p),t=today(),b=p.second;
+    const ck=addDays(b,CHECK);if(!p.cchk&&ck>=t)add(`ck-${p.id}-${b}`,ck,'🕊️ كشف التخصيب: '+n,'البيضة التانية '+fmt(b));
+    [[HATCH_MIN,'بداية الفقس'],[HATCH_LIKELY,'الفقس غالباً النهارده'],[HATCH_MAX,'آخر يوم متوقع للفقس']].forEach(([k,l])=>{const d=addDays(b,k);if(d>=t)add(`h${k}-${p.id}-${b}`,d,'🐣 '+l+': '+n,'البيضة التانية '+fmt(b))});
+  });
   if(!ev.length)return null;
   return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//pigeons//AR\r\nCALSCALE:GREGORIAN\r\n'+ev.join('\r\n')+'\r\nEND:VCALENDAR\r\n';
 }
@@ -156,7 +147,7 @@ $('#rem').onclick=()=>{const t=ics();if(!t)return flash('مفيش مواعيد �
 $('#exp').onclick=()=>dl('pigeons-backup-'+today()+'.json','application/json',JSON.stringify(S));
 $('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.pairs&&!j.eggs)throw 0;S=j;normalize();await save();render()}catch(_){flash('الملف غلط')}};
 $('#notif').onclick=async()=>{if(!('Notification' in window))return flash('الموبايل مش بيدعم');const r=await Notification.requestPermission();flash(r==='granted'?'اتفعّلت':'اتمنعت');if(r==='granted')notifyDue()};
-function dueList(){const out=[];const t=today();S.pairs.forEach(p=>p.eggs.forEach(e=>{if(e.hatched||e.dead)return;const ck=addDays(e.laid,CHECK);if(!e.checked&&ck===t)out.push(pname(p)+': كشف التخصيب النهارده');if(t>=addDays(e.laid,HATCH_MIN)&&t<=addDays(e.laid,HATCH_MAX))out.push(pname(p)+': وقت الفقس')}));return out}
+function dueList(){const out=[];const t=today();S.pairs.forEach(p=>{if(!p.second||p.chat)return;const ck=addDays(p.second,CHECK);if(!p.cchk&&ck===t)out.push(pname(p)+': كشف التخصيب النهارده');if(t>=addDays(p.second,HATCH_MIN)&&t<=addDays(p.second,HATCH_MAX))out.push(pname(p)+': وقت الفقس')});return out}
 async function notifyDue(){if(!('Notification' in window)||Notification.permission!=='granted')return;const l=dueList();if(!l.length)return;const k='n-'+today();if(localStorage.getItem(k))return;localStorage.setItem(k,1);const reg=await navigator.serviceWorker?.ready;if(reg)reg.showNotification('🕊️ الحمام',{body:l.join('\n')});else new Notification('🕊️ الحمام',{body:l.join('\n')})}
 (async()=>{
   S=(await load())||blank();normalize();
