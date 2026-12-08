@@ -256,8 +256,19 @@ const DB=[
 ['popcorn','فشار','🍿','كوباية',90,0,'حلويات وسناكس',['فشار','بوب كورن']],
 ['nuts','مكسرات','🥜','حفنة',170,1,'حلويات وسناكس',['مكسرات','لوز','فستق','كاجو','بندق','سوداني']],
 ['honey','عسل','🍯','ملعقة',60,16,'حلويات وسناكس',['عسل','عسل نحل','عسل ابيض']],
-['jam','مربى','🍓','ملعقة',50,12,'حلويات وسناكس',['مربى','مربى فراولة','جلي']]
-].map(r=>({id:r[0],name:r[1],em:r[2],unit:r[3],kcal:r[4],sug:r[5],cat:r[6],al:r[7]||[],tag:r[8]||''}));
+['jam','مربى','🍓','ملعقة',50,12,'حلويات وسناكس',['مربى','مربى فراولة','جلي']],
+['hummus-sh','حمص الشام','🥣','طبق',280,4,'فطار وأكل بيتي',['حمص الشام','حمص شام','حمصه الشام','حمص بالشام','حمص','حمص بالكمون'],'',{'كوبايه':200,'طبق':280}],
+['hummus-bread','حمص الشام بعيش','🥣','طبق',445,5,'فطار وأكل بيتي',['حمص بعيش','حمص الشام بعيش','حمص وعيش','حمص بالعيش','حمص الشام وعيش'],'',{'كوبايه':360}],
+['tahina','طحينة','🥣','ملعقة',90,0,'فطار وأكل بيتي',['طحينة','طحينه','طحينة بلدي']],
+['salad','سلطة خضراء','🥗','طبق',60,4,'فطار وأكل بيتي',['سلطة','سلطه','سلطة خضراء','سلطة بلدي']],
+['babaghanoush','بابا غنوج','🍆','طبق',150,3,'فطار وأكل بيتي',['بابا غنوج','بابا غنوج بالطحينة','بابا غنوج بالطحينه']],
+['hawawshi','حواوشي','🥙','ساندوتش',450,2,'سندوتشات',['حواوشي','حواوشى','حواوشي لحمة']],
+['shish','شيش طاووق','🍢','سيخ',250,1,'لحوم وبروتين',['شيش طاووق','شيش','شيش طاووق مشوي']],
+['mombar','ممبار','🌭','قطعة',220,1,'لحوم وبروتين',['ممبار','ممبارة']],
+['kaware','كوارع','🍖','طبق',350,1,'لحوم وبروتين',['كوارع','كوارع مشوية']],
+['spinach','سبانخ','🥬','طبق',120,2,'فطار وأكل بيتي',['سبانخ','سبانخ باللحمة','سبانخ باللحمه']],
+['potato-oven','بطاطس بالفرن','🥔','طبق',200,2,'فطار وأكل بيتي',['بطاطس بالفرن','بطاطس في الفرن','بطاطس مشوية']]
+].map(r=>({id:r[0],name:r[1],em:r[2],unit:r[3],kcal:r[4],sug:r[5],cat:r[6],al:r[7]||[],tag:r[8]||'',alt:r[9]||null}));
 const CATS=['الكل','مشروبات','فطار وأكل بيتي','سندوتشات','فاكهة','لحوم وبروتين','ألبان وأجبان','حلويات وسناكس'];
 
 /* ============ قراءة الكلام العربي ============ */
@@ -364,11 +375,25 @@ function matchItem(t){
   }
   return best?best.it:null;
 }
+const CUP_OF_PLATE=0.7;   // كوباية ≈ ٧٠٪ من الطبق
+function unitPick(t,it){
+  const cup=/(^|\s)(كوبايه|كوب|كوبايتين|كوبين)(\s|$)/.test(t);
+  const plate=/(^|\s)(طبق|طبقين)(\s|$)/.test(t);
+  if(!cup&&!plate)return null;
+  const want=cup?'كوبايه':'طبق';
+  if(it.alt&&it.alt[want]!=null){
+    const k=it.alt[want], r=it.kcal>0?k/it.kcal:1;
+    return {kcal:k,sug:Math.round(it.sug*r*10)/10,unit:want};
+  }
+  if(cup&&it.unit==='طبق')return {kcal:Math.round(it.kcal*CUP_OF_PLATE),sug:Math.round(it.sug*CUP_OF_PLATE*10)/10,unit:'كوباية',approx:true};
+  if(plate&&it.unit==='كوباية')return {kcal:Math.round(it.kcal/CUP_OF_PLATE),sug:Math.round(it.sug/CUP_OF_PLATE*10)/10,unit:'طبق',approx:true};
+  return null;
+}
 function buildDraft(text){
   const raw=String(text||'').trim();
   const t=norm(raw);
   const sg=parseSugar(t);
-  const segs=t.split(/\s+و\s*|\s*\+\s*/).map(s=>s.trim()).filter(Boolean);
+  const segs=t.split(/\s+و\s*|\s*\+\s*|\s+مع\s+/).map(s=>s.trim()).filter(Boolean);
   let parts=[];
   if(segs.length>1){
     segs.forEach(s=>{const it=matchItem(s);if(it)parts.push({it,qty:parseQty(s)})});
@@ -377,32 +402,36 @@ function buildDraft(text){
     const it=matchItem(t);
     if(it)parts=[{it,qty:parseQty(t)}];
   }
-  const d={raw,name:'',em:'🍽️',unit:'حصة',qty:1,baseKcal:0,baseSug:0,sp:0,spAuto:false,tag:'',custom:false,ok:false,note:''};
+  const d={raw,name:'',em:'🍽️',unit:'حصة',qty:1,baseKcal:0,baseSug:0,sp:0,spAuto:false,tag:'',custom:false,ok:false,unknown:false,note:''};
   if(parts.length){
     d.ok=true;
     d.name=parts.map(p=>p.it.name).join(' + ');
     d.em=parts[0].it.em;
-    d.unit=parts.length>1?'الوجبة':parts[0].it.unit;
-    if(parts.length===1){
-      d.qty=parts[0].qty; d.baseKcal=parts[0].it.kcal; d.baseSug=parts[0].it.sug;
-    }else{
-      d.qty=1;
+    if(parts.length>1){
+      d.unit='الوجبة'; d.qty=1;
       d.baseKcal=Math.round(parts.reduce((s,p)=>s+p.it.kcal*p.qty,0));
       d.baseSug=Math.round(parts.reduce((s,p)=>s+p.it.sug*p.qty,0)*10)/10;
+    }else{
+      const it=parts[0].it, u=unitPick(t,it);
+      d.qty=parts[0].qty;
+      if(u){d.baseKcal=u.kcal;d.baseSug=u.sug;d.unit=u.unit;
+        if(u.approx)d.note='مفيش قياس '+u.unit+' للحاجة دي، حسبتها تقديري';
+      }else{d.baseKcal=it.kcal;d.baseSug=it.sug;d.unit=it.unit;}
     }
     d.tag=parts.map(p=>p.it.tag).filter(Boolean)[0]||'';
     d.custom=parts.every(p=>p.it.custom);
     if(sg.sp==null){
-      if(d.tag==='tea'||d.tag==='coffee'){d.sp=1;d.spAuto=true;d.note='مش كاتب السكر، حسبتلك ملعقة واحدة';}
+      if(d.tag==='tea'||d.tag==='coffee'){d.sp=1;d.spAuto=true;d.note=(d.note?d.note+' · ':'')+'مش كاتب السكر، حسبتلك ملعقة واحدة';}
       else d.sp=0;
-    }else{d.sp=sg.sp; d.note=sg.src==='diet'?'من غير سكر 👌':'';}
+    }else{d.sp=sg.sp; if(sg.src==='diet')d.note=(d.note?d.note+' · ':'')+'من غير سكر 👌';}
   }else{
+    d.unknown=true;
     const clean=raw.replace(/\d+\s*(?:كالوري|كالورى|kcal|ك(?=\s|$))/g,'').replace(/\s+/g,' ').trim();
     d.name=clean||raw||'أكلة'; d.qty=1;
     d.sp=sg.sp==null?0:sg.sp;
     const km=t.match(/(\d+)\s*(?:كالوري|كالورى|ك|kcal)/);
     if(km)d.baseKcal=parseInt(km[1],10);
-    d.note=km?'مش لاقيها في القاعدة — خدت الكالوري اللي كتبته':'مش لاقيها في القاعدة — اكتب الكالوري بتاعها تحت';
+    d.note=km?'مش موجود في القاعدة — خدت الكالوري اللي كتبته':'مش موجود في القاعدة — اكتب الكالوري بتاعها';
   }
   return d;
 }
@@ -676,6 +705,7 @@ function refreshPrev(){
   if(d.sp>0)p+='<span class="tag o">سكر '+g1(d.sp)+' ملعقة</span>';
   p+='</div>';
   const lines=[];
+  if(d.unknown&&D.kcal<=0)lines.push('<b style="color:#c0392b">⚠️ «'+esc(d.name)+'» مش موجودة في القاعدة — اكتب الكالوري بتاعها تحت أو ضيفها من المكتبة</b>');
   if(d.baseKcal)lines.push('الأساس: '+n0(d.baseKcal)+' كالوري × '+g1(d.qty));
   if(d.sp>0)lines.push('السكر: '+g1(d.sp)+' ملعقة = '+g1(d.sp*SPOON_G)+' جم = '+n0(d.sp*SPOON_KCAL)+' كالوري');
   if(d.note)lines.push(d.note);
@@ -694,6 +724,7 @@ function recalc(){const d=D.d;D.kcal=draftKcal(d);D.sug=draftSug(d)}
 function dbCat(name){const it=DB.find(x=>x.name===name);return it?it.cat:(S.custom.some(c=>c.name===name)?'اللي كتبته':'أخرى')}
 function saveDraft(){
   const d=D.d, date=today();
+  if(d.unknown&&D.kcal<=0){toast('«'+d.name+'» مش موجودة في القاعدة — اكتب كالوريها الأول');return}
   if(!S.log[date])S.log[date]=[];
   S.log[date].push({name:d.name,em:d.em,unit:d.unit,qty:Math.round(d.qty*100)/100,kcal:Math.round(D.kcal),
     sug:Math.round(D.sug*10)/10,sp:d.sp,tag:d.tag||'',cat:dbCat(d.name),t:new Date().toTimeString().slice(0,5)});
