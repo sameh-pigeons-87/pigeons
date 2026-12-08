@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14a363">
+<title>أكلي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#14a363;--gd:#0d7a49;--bg:#f4f6f5;--tx:#1b2420;--mu:#6b7770;--rd:#e5484d;--or:#f5a524;--ac:#e07a2f;--bl:#3b82f6}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+header{background:var(--g);color:#fff;padding:12px 16px 54px;position:relative}
+header h1{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+header .dt{font-size:12px;opacity:.85;margin-top:3px}
+header .gear{position:absolute;top:10px;inset-inline-end:12px;background:#ffffff22;border:0;color:#fff;font-size:19px;border-radius:50%;width:38px;height:38px}
+.wrap{max-width:560px;margin:0 auto}
+main{max-width:560px;margin:-40px auto 0;padding:0 12px;position:relative;z-index:2}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px #0001}
+.hero{text-align:center}
+.hero .lbl{color:var(--mu);font-size:13px}
+.hero .big{font-size:36px;font-weight:700;margin:2px 0;line-height:1.1}
+.hero .sub{color:var(--mu);font-size:13px}
+.pos{color:var(--gd)}.neg{color:var(--rd)}.warnc{color:var(--or)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}
+.grid3 div{background:var(--bg);border-radius:12px;padding:8px 4px}
+.grid3 b{display:block;font-size:16px}.grid3 span{font-size:11px;color:var(--mu)}
+.bar{height:9px;border-radius:6px;background:#e4e9e6;overflow:hidden;margin-top:8px;position:relative}
+.bar i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .3s}
+.bar.s i{background:var(--bl)}
+.bar i.w,.bar.s i.w{background:var(--or)}.bar i.o,.bar.s i.o{background:var(--rd)}
+.marks{position:relative;height:14px;font-size:10px;color:var(--mu);margin-top:2px}
+.marks span{position:absolute;transform:translateX(50%)}
+h2{font-size:15px;margin:6px 2px 8px;color:var(--tx)}
+h3{font-size:13px;margin:14px 2px 6px;color:var(--mu);font-weight:600}
+.row{display:flex;align-items:center;gap:10px}
+.ic{width:40px;height:40px;border-radius:12px;background:#eef7f2;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.grow{flex:1;min-width:0}
+.sm{font-size:12px;color:var(--mu)}
+.item{padding:10px 0;border-top:1px solid #eef1ef;display:flex;align-items:center;gap:10px}
+.item:first-child{border-top:0}
+.amt{font-weight:700;white-space:nowrap;font-size:14px}
+nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid #e3e8e5;display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:7px 0 5px;font-size:10.5px;color:var(--mu);font-family:inherit}
+nav button span{display:block;font-size:20px;line-height:1.25}
+nav button.on{color:var(--g);font-weight:700}
+.fab{position:fixed;bottom:72px;inset-inline-start:16px;width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;font-size:30px;border:0;box-shadow:0 4px 12px #0004;z-index:21;line-height:1}
+button.p{background:var(--g);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-family:inherit;width:100%;font-weight:600}
+button.s{background:#e9eeeb;color:var(--tx);border:0;border-radius:12px;padding:10px 14px;font-size:14px;font-family:inherit}
+button.d{background:#fdeaea;color:var(--rd);border:0;border-radius:12px;padding:10px 14px;font-size:14px;font-family:inherit}
+input,select{font:inherit;padding:11px;border:1px solid #d6ddd9;border-radius:12px;width:100%;background:#fff;color:inherit}
+label.l{display:block;font-size:12px;color:var(--mu);margin:10px 2px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:20px;background:#fff;border:1px solid #dfe5e1;font-size:13.5px;color:var(--tx)}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.chip.q{background:#eef7f2;border-color:#d7ece1}
+#sheetbg{position:fixed;inset:0;background:#0006;z-index:40;display:none;align-items:flex-end;justify-content:center}
+#sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px 22px;max-height:92vh;overflow:auto}
+#toast{position:fixed;top:14px;inset-inline:14px;margin:auto;max-width:520px;background:#222;color:#fff;border-radius:12px;padding:12px 14px;z-index:60;display:none;font-size:14px;text-align:center}
+.warn{background:#fff7e8;border:1px solid #f6dca6}
+.good{background:#eaf8f0;border:1px solid #c6ead6}
+.bad{background:#fdecec;border:1px solid #f6c9c9}
+.step{display:inline-flex;align-items:center;gap:0;border:1px solid #d6ddd9;border-radius:12px;overflow:hidden;background:#fff}
+.step button{border:0;background:#f2f5f3;color:var(--tx);font-size:18px;width:38px;height:40px;font-family:inherit}
+.step b{min-width:52px;text-align:center;font-size:15px}
+.prev{background:var(--bg);border-radius:14px;padding:12px;margin:10px 0}
+.prev .ttl{font-size:15px;font-weight:700}
+.prev .line{font-size:12.5px;color:var(--mu);margin-top:4px;line-height:1.6}
+.prev .tot{font-size:20px;font-weight:700;color:var(--gd);margin-top:6px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#eef7f2;color:var(--gd);margin-inline-start:6px}
+.tag.o{background:#fff2df;color:#a35c00}
+.tag.r{background:#fdeaea;color:var(--rd)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}
+.days button{flex:none;border:1px solid #e0e6e2;background:#fff;border-radius:12px;padding:7px 10px;font-size:12px;font-family:inherit;color:var(--mu);text-align:center}
+.days button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.days button b{display:block;font-size:14px;color:inherit}
+.enc{background:linear-gradient(135deg,#eaf8f0,#f6fbf8);border:1px solid #c6ead6;border-radius:14px;padding:12px;font-size:13.5px;line-height:1.7}
+.wk{display:flex;gap:10px;padding:9px 0;border-top:1px solid #eef1ef;align-items:center}
+.wk:first-child{border-top:0}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;background:#eef1ef;color:var(--mu)}
+.dot.ok{background:#d9f2e3;color:var(--gd)}
+.dot.now{background:var(--g);color:#fff}
+.dot.no{background:#fdeaea;color:var(--rd)}
+.empty{text-align:center;color:var(--mu);font-size:13px;padding:18px 6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🍽️ أكلي <span style="font-size:12px;font-weight:400;opacity:.8">سجل الأكل والشرب</span></h1>
+    <div class="dt" id="hd">—</div>
+  </div>
+  <button class="gear" data-a="settings" title="الإعدادات">⚙️</button>
+</header>
+<main id="main"></main>
+<button class="fab" id="fab" data-a="add">+</button>
+<nav id="nav">
+  <button data-t="home"><span>🏠</span>النهارده</button>
+  <button data-t="log"><span>📅</span>السجل</button>
+  <button data-t="plan"><span>🍬</span>السكر</button>
+  <button data-t="lib"><span>📚</span>الأكل</button>
+  <button data-t="sum"><span>📊</span>الملخص</button>
+</nav>
+<div id="sheetbg"><div id="sheet"></div></div>
+<div id="toast"></div>
+<script>
+/* ============ التخزين ============ */
+const KEY='akl-v1';
+const DEFGOAL=1700, DEFIDEAL=25, DEFMAX=50;
+const SPOON_G=4, SPOON_KCAL=16;   // ملعقة سكر = 4 جرام = 16 كالوري
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+function blank(){return {v:1,goal:DEFGOAL,ideal:DEFIDEAL,max:DEFMAX,carry:true,
+  plan:{start:'',spoons:1.5,step:0.25},
+  log:{},custom:[]}}
+let S=null;
+function load(){
+  try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}
+  if(!S||typeof S!=='object')S=blank();
+  S.log=S.log||{}; S.custom=S.custom||[];
+  if(!S.goal)S.goal=DEFGOAL;
+  if(!S.ideal)S.ideal=DEFIDEAL;
+  if(!S.max)S.max=DEFMAX;
+  if(typeof S.carry!=='boolean')S.carry=true;
+  if(!S.plan)S.plan={start:'',spoons:1.5,step:0.25};
+  if(!S.plan.step)S.plan.step=0.25;
+  if(!S.plan.spoons)S.plan.spoons=1.5;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('مساحة المتصفح اتملت')}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+/* ============ تواريخ ============ */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+function addDays(s,n){const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))}
+function diffDays(a,b){const f=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};return Math.round(f(b)-f(a))}
+const ARD=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const ARM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dayName(s){const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return ARD[dt.getDay()]+' '+d+'/'+m}
+function dayLong(s){const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return ARD[dt.getDay()]+' '+d+' '+ARM[m-1]+' '+y}
+const n0=x=>Math.round(x).toLocaleString('en-US');
+const g1=x=>{const v=Math.round(x*10)/10;return (v%1===0?String(v):v.toFixed(1))};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ============ قاعدة الأكل ============ */
+/* [id, الاسم, الإيموجي, الوحدة, كالوري, سكر جرام, القسم, أسماء تانية, وسم] */
+const DB=[
+['tea','شاي','🍵','كوباية',2,0,'مشروبات',['شاى','شاي','شاى سادة','شاي سادة','تيزانة'],'tea'],
+['tea-milk','شاي بلبن','🥛','كوباية',45,3,'مشروبات',['شاي بلبن','شاي بالحليب','شاي بحليب','شاي لبن','شاى بلبن'],'tea'],
+['tea-green','شاي أخضر','🍃','كوباية',2,0,'مشروبات',['شاي اخضر','شاى اخضر','شاي أخضر','شاي اخضر بالنعناع'],'tea'],
+['coffee','قهوة','☕','كوباية',3,0,'مشروبات',['قهوه','قهوة','قهوة سادة','قهوه ساده','قهوة تركي','قهوه تركي','تركي'],'coffee'],
+['coffee-milk','قهوة بلبن','🥛','كوباية',45,3,'مشروبات',['قهوة بلبن','قهوه بلبن','قهوة بالحليب','قهوة بحليب','قهوه لبن'],'coffee'],
+['nescafe','نسكافيه','☕','كوباية',15,0,'مشروبات',['نسكافيه','نسكافية','نسكافيه سادة','نسكافيه ساده'],'coffee'],
+['nescafe-milk','نسكافيه بلبن','🥛','كوباية',60,3,'مشروبات',['نسكافيه بلبن','نسكافيه باللبن','نسكافيه بالحليب','نسكافيه بحليب'],'coffee'],
+['cappuccino','كابتشينو','☕','كوباية',90,8,'مشروبات',['كابتشينو','كابتشينو'],'coffee'],
+['latte','لاتيه','☕','كوباية',130,12,'مشروبات',['لاتيه','لاتية','قهوة لاتيه'],'coffee'],
+['french','قهوة فرنساوي','☕','كوباية',25,0,'مشروبات',['قهوة فرنساوي','قهوه فرنساوي','قهوة فرنسية'],'coffee'],
+['anise','ينسون','🫖','كوباية',3,0,'مشروبات',['ينسون','يانسون']],
+['karkade','كركديه','🌺','كوباية',5,0,'مشروبات',['كركديه','كركاديه','كركدية']],
+['cinnamon','قرفة','🪵','كوباية',3,0,'مشروبات',['قرفة','قرفه']],
+['mint','نعناع','🌿','كوباية',2,0,'مشروبات',['نعناع','شاي نعناع']],
+['water','مياه','💧','كوباية',0,0,'مشروبات',['مياه','ميه','ماء','مياه معدنية','مياه معدنيه']],
+['milk','لبن','🥛','كوباية',150,12,'مشروبات',['لبن','حليب','لبن كامل الدسم','حليب كامل الدسم']],
+['milk-half','لبن نص دسم','🥛','كوباية',110,12,'مشروبات',['لبن نص دسم','حليب نص دسم','لبن خالي الدسم','حليب خالي الدسم']],
+['rayeb','لبن رايب','🥛','كوباية',60,5,'مشروبات',['لبن رايب','رايب','لبن رائب']],
+['yogurt','زبادي','🥣','علبة',100,7,'مشروبات',['زبادي','زبادى','يوغرت','زبادي بلدي']],
+['orange-juice','عصير برتقان','🍊','كوباية',110,21,'مشروبات',['عصير برتقان','عصير برتقال','برتقان','برتقال']],
+['mango-juice','عصير مانجا','🥭','كوباية',130,25,'مشروبات',['عصير مانجا','عصير مانجة','عصير مانجه']],
+['sugarcane','عصير قصب','🎋','كوباية',180,40,'مشروبات',['عصير قصب','قصب']],
+['lemon','عصير ليمون','🍋','كوباية',30,5,'مشروبات',['عصير ليمون','ليمون بالنعناع','عصير ليمون بالنعناع']],
+['cocktail','عصير كوكتيل','🥤','كوباية',150,30,'مشروبات',['عصير كوكتيل','كوكتيل','عصير فواكه']],
+['cola','بيبسي/كولا','🥤','ازازة',140,35,'مشروبات',['بيبسي','ببسي','كولا','كوكاكولا','كوكا']],
+['sprite','سفن/سبرايت','🥤','ازازة',125,30,'مشروبات',['سفن','سبرايت','سفن اب','7up','سفن أب']],
+['energy','مشروب طاقة','⚡','ازازة',110,27,'مشروبات',['ريدبول','ريد بولو','مشروب طاقة','مشروب طاقه']],
+['fuul','فول مدمس','🫘','طبق',220,2,'فطار وأكل بيتي',['فول','فول مدمس','فول بالزيت','فول بالزيت الحار']],
+['taameya','طعمية','🧆','قرص',70,0,'فطار وأكل بيتي',['طعمية','طعميه','فلافل']],
+['egg-boiled','بيض مسلوق','🥚','بيضة',78,1,'فطار وأكل بيتي',['بيض مسلوق','بيضة مسلوقة','بيضه مسلوقه','بيض']],
+['egg-fried','بيض مقلي','🍳','بيضة',95,1,'فطار وأكل بيتي',['بيض مقلي','بيضة مقلية','بيضه مقليه','بيض مقلى']],
+['omelet','أومليت','🍳','طبق',180,1,'فطار وأكل بيتي',['اومليت','أومليت','عجة','عجه']],
+['baladi','عيش بلدي','🫓','رغيف',165,1,'فطار وأكل بيتي',['عيش بلدي','خبز بلدي','عيش','خبز']],
+['fino','عيش فينو','🥖','رغيف',130,2,'فطار وأكل بيتي',['فينو','عيش فينو','خبز فينو']],
+['sun','عيش سن','🥖','رغيف',80,1,'فطار وأكل بيتي',['عيش سن','سن','عيش شامي']],
+['toast','توست','🍞','شريحة',70,1,'فطار وأكل بيتي',['توست','خبز توست','شريحة توست']],
+['rice','رز','🍚','طبق',220,0,'فطار وأكل بيتي',['رز','أرز','ارز','رز ابيض','رز مفلفل']],
+['pasta','مكرونة','🍝','طبق',280,3,'فطار وأكل بيتي',['مكرونة','مكرونه','معكرونة','مكرونة بالصلصة']],
+['koshary','كشري','🍲','طبق',550,5,'فطار وأكل بيتي',['كشري','كشرى']],
+['potato-fried','بطاطس محمرة','🍟','طبق',320,1,'فطار وأكل بيتي',['بطاطس محمرة','بطاطس مقلية','بطاطس مقليه','بطاطس شيبسي محمرة']],
+['potato-boiled','بطاطس مسلوقة','🥔','حبة',130,1,'فطار وأكل بيتي',['بطاطس مسلوقة','بطاطس مسلوقه','بطاطس']],
+['mahshi','محشي','🥬','3 قطع',250,3,'فطار وأكل بيتي',['محشي','محشى','ورق عنب','كرنب محشي']],
+['molokhia','ملوخية','🥬','طبق',130,1,'فطار وأكل بيتي',['ملوخية','ملوخيه']],
+['bamia','بامية','🥘','طبق',120,2,'فطار وأكل بيتي',['بامية','باميه','بامية باللحمة']],
+['fasolia','فاصوليا بيضاء','🥘','طبق',200,2,'فطار وأكل بيتي',['فاصوليا','فاصوليا بيضاء','فاصوليا بيضا']],
+['lobia','لوبيا','🥘','طبق',190,2,'فطار وأكل بيتي',['لوبيا']],
+['mesaka','مسقعة','🍆','طبق',230,3,'فطار وأكل بيتي',['مسقعة','مسقعه','باذنجان','بتنجان']],
+['lentil','شوربة عدس','🍲','طبق',180,2,'فطار وأكل بيتي',['شوربة عدس','شوربه عدس','عدس']],
+['fatta','فتة','🍲','طبق',400,3,'فطار وأكل بيتي',['فتة','فته','فتة لحمة']],
+['rekaka','رقاق','🥟','قطعة',150,1,'فطار وأكل بيتي',['رقاق','رقاق باللحمة','رقاق باللحمه']],
+['bechamel','بشاميل','🍝','طبق',350,4,'فطار وأكل بيتي',['بشاميل','مكرونة بشاميل','مكرونه بشاميل']],
+['shakshuka','شكشوكة','🍳','طبق',200,4,'فطار وأكل بيتي',['شكشوكة','شكشوكه']],
+['sb-fuul','ساندوتش فول','🌯','ساندوتش',300,2,'سندوتشات',['ساندوتش فول','سندوتش فول','فول ساندوتش']],
+['sb-taameya','ساندوتش طعمية','🌯','ساندوتش',260,1,'سندوتشات',['ساندوتش طعمية','سندوتش طعمية','ساندوتش طعميه']],
+['sb-cheese','ساندوتش جبنة','🥪','ساندوتش',250,2,'سندوتشات',['ساندوتش جبنة','سندوتش جبنه','ساندوتش جبن']],
+['sb-basterma','ساندوتش بسطرمة','🥪','ساندوتش',300,1,'سندوتشات',['ساندوتش بسطرمة','سندوتش بسطرمه']],
+['sb-meat','ساندوتش لحمة','🌯','ساندوتش',400,2,'سندوتشات',['ساندوتش لحمة','سندوتش لحمة','ساندوتش لحمة مفرومة','ساندوتش كفتة']],
+['sb-chicken','ساندوتش فراخ','🌯','ساندوتش',380,2,'سندوتشات',['ساندوتش فراخ','سندوتش فراخ','ساندوتش دجاج']],
+['sb-liver','ساندوتش كبدة','🌯','ساندوتش',350,1,'سندوتشات',['ساندوتش كبدة','سندوتش كبده','كبده اسكندراني']],
+['sb-tuna','ساندوتش تونة','🥪','ساندوتش',300,1,'سندوتشات',['ساندوتش تونة','سندوتش تونه','ساندوتش تونة']],
+['sb-egg','ساندوتش بيض','🥪','ساندوتش',280,1,'سندوتشات',['ساندوتش بيض','سندوتش بيض']],
+['burger','برجر','🍔','ساندوتش',500,8,'سندوتشات',['برجر','برغر','هامبرجر','برجر دوبل']],
+['pizza','بيتزا','🍕','شريحة',280,3,'سندوتشات',['بيتزا','بيتزة','بيتزه']],
+['shawarma','شاورما','🌯','ساندوتش',450,3,'سندوتشات',['شاورما','شاورمة','شاورمه','شاورما فراخ']],
+['feteer','فطير مشلتت','🥞','قطعة',350,1,'سندوتشات',['فطير','فطير مشلتت','فطيرة','فطيره']],
+['croissant','كرواسون','🥐','حبة',230,5,'سندوتشات',['كرواسون','كروسان']],
+['banana','موزة','🍌','حبة',105,14,'فاكهة',['موزة','موز','موزه']],
+['apple','تفاحة','🍎','حبة',95,19,'فاكهة',['تفاحة','تفاح','تفاحه']],
+['orange','برتقانة','🍊','حبة',62,12,'فاكهة',['برتقانة','برتقال','برتقانه','برتقالة']],
+['grapes','عنب','🍇','كوباية',100,23,'فاكهة',['عنب','عنب اسود','عنب أبيض']],
+['mango','مانجا','🥭','حبة',200,45,'فاكهة',['مانجا','مانجة','مانجه']],
+['melon','بطيخ','🍉','شريحة',85,17,'فاكهة',['بطيخ','بطيخة','بطيخه']],
+['cantaloupe','كنتالوب','🍈','شريحة',60,12,'فاكهة',['كنتالوب','كانتالوب','شمام']],
+['strawberry','فراولة','🍓','كوباية',50,7,'فاكهة',['فراولة','فراوله']],
+['guava','جوافة','🍐','حبة',70,9,'فاكهة',['جوافة','جوافه']],
+['pomegranate','رمان','🍎','حبة',100,20,'فاكهة',['رمان','رمانة','رمانه']],
+['dates','تمر','🌴','حبة',66,16,'فاكهة',['تمر','تمرة','بلح','بلحة']],
+['fig','تين','🫒','حبة',40,8,'فاكهة',['تين','تين شوكي']],
+['peach','خوخ','🍑','حبة',50,10,'فاكهة',['خوخ','خوخة','خوخه']],
+['apricot','مشمش','🍑','حبة',17,3,'فاكهة',['مشمش','مشمشة']],
+['pear','كمثرى','🍐','حبة',100,15,'فاكهة',['كمثرى','كمثري','كمثرة']],
+['avocado','أفوكادو','🥑','حبة',240,1,'فاكهة',['افوكادو','أفوكادو']],
+['chicken-grill','فراخ مشوية','🍗','ربع فرخة',300,0,'لحوم وبروتين',['فراخ مشوية','فرخة مشوية','دجاج مشوي','فراخ مشويه','فراخ']],
+['chicken-fried','فراخ مقلية','🍗','ربع فرخة',350,0,'لحوم وبروتين',['فراخ مقلية','فراخ مقليه','دجاج مقلي']],
+['chicken-breast','صدور فراخ','🍗','صدر',200,0,'لحوم وبروتين',['صدور فراخ','صدر فرخة','صدور دجاج','صدر فراخ']],
+['meat','لحمة مشوية','🥩','قطعة',250,0,'لحوم وبروتين',['لحمة','لحم','لحمة مشوية','ستيك','لحمة مشويه']],
+['kofta','كفتة','🍖','قطعة',280,1,'لحوم وبروتين',['كفتة','كفته','كفتة مشوية']],
+['fish-grill','سمك مشوي','🐟','قطعة',150,0,'لحوم وبروتين',['سمك مشوي','سمك مشوى','سمك']],
+['fish-fried','سمك مقلي','🐟','قطعة',250,0,'لحوم وبروتين',['سمك مقلي','سمك مقلى','سمك محمر']],
+['shrimp','جمبري','🦐','طبق',120,0,'لحوم وبروتين',['جمبري','جمبرى','روبيان']],
+['liver','كبدة','🍖','طبق',200,1,'لحوم وبروتين',['كبدة','كبده','كبدة اسكندراني']],
+['sausage','سجق','🌭','طبق',300,2,'لحوم وبروتين',['سجق','سوسيس','هوت دوج']],
+['tuna-can','تونة معلبة','🐟','علبة',180,0,'لحوم وبروتين',['تونة معلبة','تونه معلبه','تونة']],
+['white-cheese','جبنة بيضاء','🧀','ملعقة',60,1,'ألبان وأجبان',['جبنة بيضاء','جبنه بيضا','جبنة بيضة','جبنة قريش']],
+['roumy','جبنة رومي','🧀','قطعة',110,1,'ألبان وأجبان',['رومي','جبنة رومي','جبنه رومى','جبنة قديمة']],
+['triangle','مثلثات جبنة','🧀','حبة',35,1,'ألبان وأجبان',['مثلثات','جبنة مثلثات','جبنه مثلثات']],
+['biscuit','بسكويت','🍪','2 قطعة',100,8,'حلويات وسناكس',['بسكويت','بسكوت','بسكويت شاي']],
+['chocolate','شوكولاتة','🍫','قطعة',130,14,'حلويات وسناكس',['شوكولاتة','شيكولاتة','شوكولا','شيكولاته','شكولاتة']],
+['cake','كيك','🍰','قطعة',250,20,'حلويات وسناكس',['كيك','كيكة','تورتة','تورتة']],
+['basbousa','بسبوسة','🍮','قطعة',250,18,'حلويات وسناكس',['بسبوسة','بسبوسه']],
+['kunafa','كنافة','🍮','طبق',400,35,'حلويات وسناكس',['كنافة','كنافه']],
+['qatayef','قطايف','🥟','قطعة',100,10,'حلويات وسناكس',['قطايف','قطايف بالجوز']],
+['icecream','آيس كريم','🍨','كوباية',200,22,'حلويات وسناكس',['ايس كريم','آيس كريم','مثلجات','ايسكريم']],
+['malban','ملبن','🍬','قطعة',100,20,'حلويات وسناكس',['ملبن','حلاوة ملبن']],
+['halawa','حلاوة طحينية','🍯','ملعقة',130,12,'حلويات وسناكس',['حلاوة طحينية','حلاوة طحينيه','طحينية']],
+['chipsy','شيبسي','🥔','كيس',150,1,'حلويات وسناكس',['شيبسي','شيبس','تسالي']],
+['popcorn','فشار','🍿','كوباية',90,0,'حلويات وسناكس',['فشار','بوب كورن']],
+['nuts','مكسرات','🥜','حفنة',170,1,'حلويات وسناكس',['مكسرات','لوز','فستق','كاجو','بندق','سوداني']],
+['honey','عسل','🍯','ملعقة',60,16,'حلويات وسناكس',['عسل','عسل نحل','عسل ابيض']],
+['jam','مربى','🍓','ملعقة',50,12,'حلويات وسناكس',['مربى','مربى فراولة','جلي']]
+].map(r=>({id:r[0],name:r[1],em:r[2],unit:r[3],kcal:r[4],sug:r[5],cat:r[6],al:r[7]||[],tag:r[8]||''}));
+const CATS=['الكل','مشروبات','فطار وأكل بيتي','سندوتشات','فاكهة','لحوم وبروتين','ألبان وأجبان','حلويات وسناكس'];
+
+/* ============ قراءة الكلام العربي ============ */
+const AD={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+function norm(s){
+  return String(s||'').toLowerCase()
+    .replace(/[٠-٩۰-۹]/g,d=>AD[d]||d)
+    .replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[^\u0600-\u06FF0-9a-z\.\s]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+const WN={'نص':0.5,'نصف':0.5,'ربع':0.25,'واحد':1,'واحده':1,'اتنين':2,'اثنين':2,'تنين':2,
+ 'تلاته':3,'ثلاثه':3,'تلات':3,'اربعه':4,'خمسه':5,'سته':6,'سبعه':7,'تمانيه':8,'تسعه':9,'عشره':10};
+const DUAL={'كوبايتين':2,'كوبين':2,'بيضتين':2,'ساندوتشتين':2,'رغيفين':2,'حبتين':2,'ملعقتين':2,'معلقتين':2,'طبقين':2,'قطعتين':2};
+function stripSugar(t){
+  return t
+    .replace(/بسكر\s*\d+(?:\.\d+)?/g,' ')
+    .replace(/\d+(?:\.\d+)?\s*(?:جرام|جم)\s*(?:سكر)?/g,' ')
+    .replace(/\d+(?:\.\d+)?\s*سكر/g,' ')
+    .replace(/سكر\s*\d+(?:\.\d+)?/g,' ')
+    .replace(/(?:نص|نصف|ربع)\s*(?:معلقه|ملعقه)/g,' ')
+    .replace(/\d+(?:\.\d+)?\s*(?:معلقه|ملعقه|ملاعق)(?:\s*ونص)?/g,' ')
+    .replace(/(?:معلقه|ملعقه)\s*ونص/g,' ')
+    .replace(/(?:ملعقتين|معلقتين)/g,' ')
+    .replace(/سكرتين|بسكرتين/g,' ')
+    .replace(/سكر/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function parseQty(t0){
+  const t=stripSugar(t0).replace(/(\d+)\s*(?:كالوري|كالورى|kcal|ك(?=\s|$))/g,' ').replace(/\s+/g,' ').trim();
+  let num=null;
+  const m=t.match(/(\d+(?:\.\d+)?)/);
+  if(m){
+    num=parseFloat(m[1]);
+    const rest=t.slice(m.index+m[1].length);
+    if(/(^|\s)(ونص|و نصف)/.test(rest.slice(0,14)))num+=0.5;
+  }else{
+    for(const k in WN){ if(new RegExp('(^|\\s)'+k+'(\\s|$)').test(t)){num=WN[k];break} }
+    if(num!=null&&/(ونص|و نصف)/.test(t))num+=0.5;
+  }
+  if(num==null){ for(const k in DUAL){ if(new RegExp('(^|\\s)'+k+'(\\s|$)').test(t)){num=DUAL[k];break} } }
+  if(num==null){
+    const ws=t.split(' ').filter(w=>w.length>3);
+    for(const w of ws){
+      if(/تين$/.test(w)||/ين$/.test(w)){num=2;break}
+    }
+  }
+  if(num==null)num=1;
+  if(!isFinite(num)||num<=0||num>20)num=1;
+  return num;
+}
+function parseSugar(t){
+  if(/(من غير سكر|بدون سكر|بلا سكر|سكر دايت|ستيفيا|بدون سكريات)/.test(t))return {sp:0,src:'diet'};
+  if(/سكر خفيف|سكر قليل/.test(t))return {sp:0.5,src:'stated'};
+  let m=t.match(/(\d+(?:\.\d+)?)\s*(?:جرام|جم)\s*(?:سكر)?/);
+  if(m&&/سكر/.test(t))return {sp:parseFloat(m[1])/SPOON_G,src:'stated'};
+  if(/(نص|نصف)\s*(?:معلقه|ملعقه)/.test(t))return {sp:0.5,src:'stated'};
+  m=t.match(/(\d+(?:\.\d+)?)\s*(?:معلقه|ملعقه|ملاعق)(\s*ونص)?/);
+  if(m)return {sp:parseFloat(m[1])+(m[2]?0.5:0),src:'stated'};
+  if(/(معلقه|ملعقه)\s*ونص/.test(t))return {sp:1.5,src:'stated'};
+  if(/(ملعقتين|معلقتين)/.test(t))return {sp:2,src:'stated'};
+  if(/بسكرتين|سكرتين/.test(t))return {sp:2,src:'stated'};
+  m=t.match(/بسكر\s*(\d+(?:\.\d+)?)/); if(m)return {sp:parseFloat(m[1]),src:'stated'};
+  m=t.match(/(\d+(?:\.\d+)?)\s*سكر/); if(m)return {sp:parseFloat(m[1]),src:'stated'};
+  m=t.match(/سكر\s*(\d+(?:\.\d+)?)/); if(m)return {sp:parseFloat(m[1]),src:'stated'};
+  for(const k in WN){ if(new RegExp(k+'\\s*سكر').test(t))return {sp:WN[k],src:'stated'} }
+  if(/(^|\s)سكر(\s|$)/.test(t))return {sp:1,src:'stated'};
+  if(/بسكر(تين)?/.test(t))return {sp:2,src:'stated'};
+  return {sp:null,src:'none'};
+}
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function variants(w){
+  const out=[w];
+  if(/تين$/.test(w)&&w.length>4)out.push(w.slice(0,-3),w.slice(0,-3)+'ه');
+  if(/ين$/.test(w)&&w.length>3)out.push(w.slice(0,-2));
+  if(/ات$/.test(w)&&w.length>3)out.push(w.slice(0,-2),w.slice(0,-1));
+  if(/ون$/.test(w)&&w.length>3)out.push(w.slice(0,-2));
+  return out;
+}
+function dbAll(){
+  return DB.concat((S.custom||[]).map((c,i)=>({id:'c'+i,name:c.name,em:'✍️',unit:'حصة',kcal:c.kcal,sug:c.sug,
+    cat:'اللي كتبته',al:[],tag:'',custom:true})));
+}
+function matchItem(t){
+  const all=dbAll();
+  const idx={};
+  all.forEach(it=>{[it.name].concat(it.al||[]).forEach(a=>{const n=norm(a);if(n)idx[n]=it})});
+  const words=t.split(' ').filter(Boolean);
+  let best=null;
+  for(let i=0;i<words.length;i++){
+    for(let n=Math.min(3,words.length-i);n>=1;n--){
+      const phrase=words.slice(i,i+n).join(' ');
+      const cands=n===1?variants(phrase):[phrase];
+      for(const c of cands){
+        const it=idx[c];
+        if(it){
+          const sc=c.length+(n>1?5:0);
+          if(!best||sc>best.sc)best={it,sc};
+        }
+      }
+      if(best&&n===1)break;
+    }
+  }
+  return best?best.it:null;
+}
+function buildDraft(text){
+  const raw=String(text||'').trim();
+  const t=norm(raw);
+  const sg=parseSugar(t);
+  const segs=t.split(/\s+و\s*|\s*\+\s*/).map(s=>s.trim()).filter(Boolean);
+  let parts=[];
+  if(segs.length>1){
+    segs.forEach(s=>{const it=matchItem(s);if(it)parts.push({it,qty:parseQty(s)})});
+  }
+  if(!parts.length){
+    const it=matchItem(t);
+    if(it)parts=[{it,qty:parseQty(t)}];
+  }
+  const d={raw,name:'',em:'🍽️',unit:'حصة',qty:1,baseKcal:0,baseSug:0,sp:0,spAuto:false,tag:'',custom:false,ok:false,note:''};
+  if(parts.length){
+    d.ok=true;
+    d.name=parts.map(p=>p.it.name).join(' + ');
+    d.em=parts[0].it.em;
+    d.unit=parts.length>1?'الوجبة':parts[0].it.unit;
+    if(parts.length===1){
+      d.qty=parts[0].qty; d.baseKcal=parts[0].it.kcal; d.baseSug=parts[0].it.sug;
+    }else{
+      d.qty=1;
+      d.baseKcal=Math.round(parts.reduce((s,p)=>s+p.it.kcal*p.qty,0));
+      d.baseSug=Math.round(parts.reduce((s,p)=>s+p.it.sug*p.qty,0)*10)/10;
+    }
+    d.tag=parts.map(p=>p.it.tag).filter(Boolean)[0]||'';
+    d.custom=parts.every(p=>p.it.custom);
+    if(sg.sp==null){
+      if(d.tag==='tea'||d.tag==='coffee'){d.sp=1;d.spAuto=true;d.note='مش كاتب السكر، حسبتلك ملعقة واحدة';}
+      else d.sp=0;
+    }else{d.sp=sg.sp; d.note=sg.src==='diet'?'من غير سكر 👌':'';}
+  }else{
+    const clean=raw.replace(/\d+\s*(?:كالوري|كالورى|kcal|ك(?=\s|$))/g,'').replace(/\s+/g,' ').trim();
+    d.name=clean||raw||'أكلة'; d.qty=1;
+    d.sp=sg.sp==null?0:sg.sp;
+    const km=t.match(/(\d+)\s*(?:كالوري|كالورى|ك|kcal)/);
+    if(km)d.baseKcal=parseInt(km[1],10);
+    d.note=km?'مش لاقيها في القاعدة — خدت الكالوري اللي كتبته':'مش لاقيها في القاعدة — اكتب الكالوري بتاعها تحت';
+  }
+  return d;
+}
+function draftKcal(d){return Math.round(d.baseKcal*d.qty + d.sp*SPOON_KCAL)}
+function draftSug(d){return Math.round((d.baseSug*d.qty + d.sp*SPOON_G)*10)/10}
+
+/* ============ حسابات اليوم ============ */
+function entries(d){return (S.log[d]||[]).slice()}
+function totals(d){
+  const L=S.log[d]||[];
+  let kcal=0,sug=0,tea=0,coffee=0,sp=0,cups=0;
+  L.forEach(e=>{
+    kcal+=e.kcal; sug+=e.sug;
+    if(e.tag==='tea')tea+=e.qty;
+    if(e.tag==='coffee')coffee+=e.qty;
+    if(e.tag==='tea'||e.tag==='coffee'){cups+=e.qty; sp+=(e.sp||0)*e.qty;}
+  });
+  return {kcal:Math.round(kcal),sug:Math.round(sug*10)/10,tea:Math.round(tea*10)/10,coffee:Math.round(coffee*10)/10,
+    cups:Math.round(cups*10)/10,spoons:cups>0?sp/cups:0,count:L.length};
+}
+function debtFor(d){
+  if(!S.carry)return 0;
+  const y=addDays(d,-1), t=totals(y);
+  if(!t.count)return 0;
+  return Math.max(0,t.kcal-S.goal);
+}
+function goalFor(d){return Math.max(800,S.goal-debtFor(d))}
+function statusCls(v,limit){return v>limit?'o':v>=limit*.8?'w':''}
+
+/* ============ خطة السكر ============ */
+function planStart(){
+  if(!S.plan.start){S.plan.start=today();save()}
+  return S.plan.start;
+}
+function planWeek(d){return Math.max(0,Math.floor(diffDays(planStart(),d)/7))}
+function planTarget(d){
+  const v=S.plan.spoons - planWeek(d)*S.plan.step;
+  return Math.max(0,Math.round(v*100)/100);
+}
+function weekAvg(d,from,to){
+  let sp=0,cups=0;
+  for(let i=from;i<=to;i++){
+    const t=totals(addDays(d,i));
+    sp+=t.spoons*t.cups; cups+=t.cups;
+  }
+  return cups>0?{avg:sp/cups,cups:cups}:null;
+}
+
+/* ============ واجهة ============ */
+let TAB='home', LD=today(), LCAT='الكل', LQ='';
+const ENC=['تسجيلك للنهارده أحسن من إنك تسيبه 😄 كمّل كده','تمام يا محاميحو، الاستمرار هو السر','خطوة صغيرة كل يوم بتبني الفرق','كده ماشي صح، كمّل','ده اللي بيفرق فعلاً 👌','برافو عليك، سجلت بدل ما تنسى'];
+function encLine(i){return ENC[Math.abs(i)%ENC.length]}
+function render(){
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  $('#fab').style.display=(TAB==='home'||TAB==='log'||TAB==='lib')?'block':'none';
+  $('#hd').textContent=dayLong(today());
+  ({home,log,plan,lib,sum})[TAB]();
+  window.scrollTo(0,0);
+}
+function heroCard(d){
+  const t=totals(d), goal=goalFor(d), debt=debtFor(d), rem=goal-t.kcal;
+  const pct=Math.min(100,t.kcal/goal*100), cls=statusCls(t.kcal,goal);
+  const spct=Math.min(100,t.sug/S.max*100), scls=t.sug>S.max?'o':t.sug>=S.ideal?'w':'';
+  const idealMark=S.ideal/S.max*100;
+  let h='<div class="card hero">';
+  h+='<div class="lbl">'+(rem>=0?'الباقي من هدف النهارده':'عدّيت هدفك بـ')+'</div>';
+  h+='<div class="big '+(rem>=0?'pos':'neg')+'">'+n0(Math.abs(rem))+'</div>';
+  h+='<div class="sub">كالوري &nbsp;·&nbsp; استهلكت '+n0(t.kcal)+' من '+n0(goal)+'</div>';
+  h+='<div class="bar"><i class="'+cls+'" style="width:'+pct+'%"></i></div>';
+  if(debt>0)h+='<div class="sm" style="margin-top:8px;color:var(--or)">✂️ متخصوم منك '+n0(debt)+' كالوري زيادة من امبارح</div>';
+  h+='<div class="grid3">'
+    +'<div><b class="'+(t.sug>S.max?'neg':t.sug>=S.ideal?'warnc':'pos')+'">'+g1(t.sug)+' جم</b><span>سكر</span></div>'
+    +'<div><b>'+g1(t.tea)+'</b><span>🍵 شاي</span></div>'
+    +'<div><b>'+g1(t.coffee)+'</b><span>☕ قهوة</span></div>'
+    +'</div>';
+  h+='<div style="text-align:start;margin-top:12px">'
+    +'<div class="sm">السكر: '+g1(t.sug)+' جم — مثالي '+S.ideal+' · أقصى '+S.max+'</div>'
+    +'<div class="bar s"><i class="'+scls+'" style="width:'+spct+'%"></i></div>'
+    +'<div class="marks"><span style="inset-inline-start:'+idealMark+'%">'+S.ideal+'</span></div>'
+    +'</div>';
+  h+='</div>';
+  return h;
+}
+function cupsCard(d){
+  const t=totals(d);
+  const tg=planTarget(d);
+  let h='<div class="card"><div class="row" style="justify-content:space-between">';
+  h+='<div style="text-align:center;flex:1"><div style="font-size:26px">🍵</div><b style="font-size:20px">'+g1(t.tea)+'</b><div class="sm">كوباية شاي</div></div>';
+  h+='<div style="width:1px;background:#eef1ef;height:44px"></div>';
+  h+='<div style="text-align:center;flex:1"><div style="font-size:26px">☕</div><b style="font-size:20px">'+g1(t.coffee)+'</b><div class="sm">كوباية قهوة</div></div>';
+  h+='</div>';
+  if(t.cups>0)h+='<div class="sm" style="text-align:center;margin-top:8px">متوسط السكر: '+g1(t.spoons)+' ملعقة للكوباية · هدف الأسبوع '+g1(tg)+'</div>';
+  h+='</div>';
+  return h;
+}
+function quickCard(){
+  const q=['شاي','قهوة','شاي بلبن','نسكافيه','بيضة','عيش بلدي','فول','موزة'];
+  let h='<div class="card"><h2>ضيف بسرعة</h2><div class="chips">';
+  q.forEach(x=>h+='<button class="chip q" data-a="quick" data-x="'+esc(x)+'">'+esc(x)+'</button>');
+  h+='</div></div>';
+  return h;
+}
+function listCard(d,del){
+  const L=entries(d);
+  let h='<div class="card"><h2>اللي سجلته'+(d===today()?' النهارده':' — '+dayName(d))+'</h2>';
+  if(!L.length){h+='<div class="empty">لسه مفيش حاجة. اضغط + واكتب مثلاً «قهوة بسكرتين»</div></div>';return h}
+  L.forEach((e,i)=>{
+    h+='<div class="item"><div class="ic">'+e.em+'</div><div class="grow">'
+      +'<div style="font-size:14.5px;font-weight:600">'+esc(e.name)+'</div>'
+      +'<div class="sm">'+g1(e.qty)+' '+esc(e.unit)+(e.sp?(' · سكر '+g1(e.sp)+' ملعقة'):'')+(e.sug?(' · '+g1(e.sug)+' جم سكر'):'')+'</div>'
+      +'</div><div style="text-align:center"><div class="amt">'+n0(e.kcal)+'</div><div class="sm">كالوري</div></div>'
+      +(del?'<button class="s" style="padding:6px 10px" data-a="del" data-d="'+d+'" data-i="'+i+'">✕</button>':'')
+      +'</div>';
+  });
+  const t=totals(d);
+  h+='<div class="item" style="border-top:2px solid #e6ece8"><b class="grow">الإجمالي</b><b class="amt">'+n0(t.kcal)+' كالوري</b></div>';
+  h+='</div>';
+  return h;
+}
+function home(){
+  const d=today(), t=totals(d);
+  let h=heroCard(d)+cupsCard(d)+quickCard();
+  if(new Date().getHours()>=20&&t.count>0){
+    h+='<div class="card good"><div class="row"><div class="grow"><b>خلصت يومك؟</b><div class="sm">شوف ملخص النهارده كله في زرار «الملخص»</div></div><button class="s" data-a="tab" data-t="sum">الملخص</button></div></div>';
+  }
+  h+='<div class="enc">💚 '+encLine(t.count)+'</div>';
+  h+=listCard(d,true);
+  $('#main').innerHTML=h;
+}
+function log(){
+  let h='<div class="card"><h2>السجل</h2><div class="days">';
+  for(let i=0;i<14;i++){
+    const dd=addDays(today(),-i), t=totals(dd);
+    h+='<button class="'+(dd===LD?'on':'')+'" data-a="day" data-d="'+dd+'"><b>'+(i===0?'النهارده':dayName(dd).split(' ')[0])+'</b>'+dd.slice(8)+'/'+dd.slice(5,7)+'<br>'+n0(t.kcal)+' ك</button>';
+  }
+  h+='</div></div>';
+  h+=heroCard(LD);
+  h+=listCard(LD,true);
+  $('#main').innerHTML=h;
+}
+
+/* ============ شاشة السكر (الخطة) ============ */
+function plan(){
+  const d=today(), w=planWeek(d), tg=planTarget(d), st=planStart();
+  const wkStart=addDays(st,w*7), wkEnd=addDays(wkStart,6);
+  const cur=weekAvg(d,Math.max(0,diffDays(d,wkStart)),0);
+  const doneDays=Math.max(1,Math.min(7,diffDays(wkStart,d)+1));
+  let h='<div class="card hero">';
+  h+='<div class="lbl">هدف الأسبوع ده — أقل من '+g1(tg)+' ملعقة للكوباية</div>';
+  h+='<div class="big pos">'+g1(tg)+'</div>';
+  h+='<div class="sub">ملعقة سكر في الكوباية · الأسبوع '+(w+1)+' من الخطة</div>';
+  h+='<div class="sm" style="margin-top:10px">بدأت بـ '+g1(S.plan.spoons)+' ملعقة، وكل أسبوع ربع ملعقة أقل ('+g1(S.plan.step)+')</div>';
+  h+='</div>';
+
+  let msg,cls;
+  if(!cur){msg='لسه مسجلتش شاي ولا قهوة الأسبوع ده. سجل كوبايتك وأنا أحسبلك متوسط السكر.';cls='';}
+  else if(cur.avg<=tg+0.02){msg='برافو يا محاميحو 👏 متوسطك '+g1(cur.avg)+' ملعقة للكوباية، إنت خلاص في الخطوة الجديدة. كمّل كده';cls='good';}
+  else if(cur.avg<=tg+0.15){msg='قريب جداً 💪 متوسطك '+g1(cur.avg)+' وفاضل شوية صغيرة على '+g1(tg)+'. جرّب تقلل ربع ملعقة في كوباية واحدة بس.';cls='warn';}
+  else {msg='متوسطك '+g1(cur.avg)+' ملعقة للكوباية، والهدف '+g1(tg)+'. متقلقش، ابدأ بكوباية واحدة في اليوم تنزلها ربع ملعقة.';cls='';}
+  h+='<div class="card '+cls+'">'+esc(msg);
+  if(cur)h+='<div class="sm" style="margin-top:6px">حسبت على '+g1(cur.cups)+' كوباية مسجلة الأسبوع ده</div>';
+  h+='</div>';
+
+  h+='<div class="card"><h2>خطة الأسابيع</h2>';
+  const totalWeeks=Math.ceil(S.plan.spoons/S.plan.step);
+  for(let i=0;i<=totalWeeks;i++){
+    const ws=addDays(st,i*7), we=addDays(ws,6);
+    const tgt=Math.max(0,Math.round((S.plan.spoons-i*S.plan.step)*100)/100);
+    const a=weekAvg(d,diffDays(d,ws),diffDays(d,we));
+    let dot='',stt='';
+    if(i===w){dot='now';stt=a?('متوسطك '+g1(a.avg)+' · '+g1(a.cups)+' كوباية'):'لسه مفيش كوبايات مسجلة';}
+    else if(i<w){
+      if(!a){dot='';stt='مفيش تسجيل';}
+      else if(a.avg<=tgt+0.02){dot='ok';stt='نزّلت ✅ ('+g1(a.avg)+')';}
+      else {dot='no';stt='كان '+g1(a.avg)+' — فاتت';}
+    }else{stt='الأسبوع '+(i+1);}
+    h+='<div class="wk"><div class="dot '+dot+'">'+(i===w?'▶':(dot==='ok'?'✓':(dot==='no'?'!':i+1)))+'</div>'
+      +'<div class="grow"><b style="font-size:14px">'+g1(tgt)+' ملعقة للكوباية</b><div class="sm">'+stt+'</div></div>'
+      +'<div class="sm" style="text-align:end">'+dayName(ws).split(' ')[1]+'/'+ws.slice(5,7)+'</div></div>';
+  }
+  h+='<button class="s" style="width:100%;margin-top:10px" data-a="planedit">⚙️ عدّل الخطة</button></div>';
+  h+='<div class="card"><h3 style="margin-top:0">نصايح بتسهّل عليك</h3><div class="sm" style="line-height:1.9">'
+    +'• نزّل ربع ملعقة في كوباية واحدة بس في الأول، والباقي زي ما هو.<br>'
+    +'• جرّب سكر دايت أو ستيفيا في كوباية من الاتنين.<br>'
+    +'• حط نعناع أو قرفة مع الشاي — طعمه بيبقى حلو من غير سكر.<br>'
+    +'• التذوق بيتعود في ٢-٣ أسابيع، وبعدها الشاي بالسكر العادي هيبقى حلو زيادة.</div></div>';
+  $('#main').innerHTML=h;
+}
+
+/* ============ مكتبة الأكل ============ */
+function lib(){
+  let h='<div class="card"><h2>قاعدة الأكل والشرب</h2>'
+    +'<input id="q" placeholder="دوّر على أكلة أو مشروب…" value="'+esc(LQ)+'">'
+    +'<div class="chips" style="margin-top:10px">';
+  CATS.forEach(c=>h+='<button class="chip '+(c===LCAT?'on':'')+'" data-a="cat" data-c="'+esc(c)+'">'+esc(c)+'</button>');
+  h+='</div></div>';
+  const q=norm(LQ);
+  const rows=DB.filter(it=>{
+    if(LCAT!=='الكل'&&it.cat!==LCAT)return false;
+    if(!q)return true;
+    return norm(it.name).includes(q)||(it.al||[]).some(a=>norm(a).includes(q));
+  }).slice(0,80);
+  h+='<div class="card"><h2>'+rows.length+' حاجة — اضغط عليها تضيفها</h2>';
+  if(!rows.length)h+='<div class="empty">مش لاقيها. اضغط + واكتبها بنفسك بالكالوري.</div>';
+  rows.forEach(it=>{
+    h+='<div class="item" data-a="pick" data-id="'+it.id+'" style="cursor:pointer"><div class="ic">'+it.em+'</div>'
+      +'<div class="grow"><div style="font-size:14.5px;font-weight:600">'+esc(it.name)+'</div>'
+      +'<div class="sm">'+it.unit+' · '+(it.sug?g1(it.sug)+' جم سكر':'من غير سكر')+'</div></div>'
+      +'<div class="amt">'+n0(it.kcal)+'</div></div>';
+  });
+  h+='</div>';
+  $('#main').innerHTML=h;
+  const qi=$('#q');
+  if(qi){qi.addEventListener('input',ev=>{LQ=ev.target.value;const pos=ev.target.selectionStart;lib();const n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}});}
+}
+
+/* ============ الملخص ============ */
+function sumText(d){
+  const L=entries(d), t=totals(d), goal=goalFor(d), rem=goal-t.kcal;
+  let s='📋 ملخص يوم '+dayName(d)+'\n';
+  if(!L.length)return s+'لسه مفيش حاجة مسجلة.';
+  L.forEach(e=>{s+='• '+e.name+' ('+g1(e.qty)+' '+e.unit+') — '+n0(e.kcal)+' كالوري'+(e.sug?(' · سكر '+g1(e.sug)+' جم'):'')+'\n'});
+  s+='\n➖ الإجمالي: '+n0(t.kcal)+' كالوري من هدف '+n0(goal)+'\n';
+  s+=(rem>=0?('✅ الباقي: '+n0(rem)+' كالوري'):('⚠️ عدّيت الهدف بـ '+n0(-rem)+' كالوري'))+'\n';
+  s+='🍬 السكر: '+g1(t.sug)+' جم (مثالي '+S.ideal+' · أقصى '+S.max+')'+(t.sug>S.max?' — عدّيت الحد':'')+'\n';
+  s+='🍵 شاي: '+g1(t.tea)+' · ☕ قهوة: '+g1(t.coffee);
+  return s;
+}
+function sum(){
+  const d=today(), L=entries(d), t=totals(d), goal=goalFor(d), rem=goal-t.kcal;
+  let h='<div class="card"><h2>ملخص '+dayName(d)+'</h2>';
+  if(!L.length){h+='<div class="empty">لسه مفيش حاجة مسجلة النهارده.</div></div>';$('#main').innerHTML=h;return}
+  const byCat={};
+  L.forEach(e=>{(byCat[e.cat||'أخرى']=byCat[e.cat||'أخرى']||[]).push(e)});
+  Object.keys(byCat).forEach(c=>{
+    h+='<h3>'+esc(c)+'</h3>';
+    byCat[c].forEach(e=>{
+      h+='<div class="item"><div class="ic">'+e.em+'</div><div class="grow"><div style="font-size:14px">'+esc(e.name)+'</div>'
+        +'<div class="sm">'+g1(e.qty)+' '+esc(e.unit)+(e.sp?(' · سكر '+g1(e.sp)+' ملعقة'):'')+'</div></div>'
+        +'<div class="amt">'+n0(e.kcal)+'</div></div>';
+    });
+  });
+  h+='<div class="item" style="border-top:2px solid #e6ece8"><b class="grow">إجمالي الكالوري</b><b class="amt">'+n0(t.kcal)+'</b></div>';
+  h+='<div class="item" style="border-top:0"><b class="grow">'+(rem>=0?'الباقي من الهدف':'زيادة عن الهدف')+'</b><b class="amt '+(rem>=0?'pos':'neg')+'">'+n0(Math.abs(rem))+'</b></div>';
+  h+='<div class="item" style="border-top:0"><b class="grow">إجمالي السكر</b><b class="amt '+(t.sug>S.max?'neg':t.sug>=S.ideal?'warnc':'pos')+'">'+g1(t.sug)+' جم</b></div>';
+  h+='<div class="item" style="border-top:0"><b class="grow">الشاي والقهوة</b><b class="amt">شاي '+g1(t.tea)+' · قهوة '+g1(t.coffee)+'</b></div>';
+  h+='<button class="p" style="margin-top:12px" data-a="copy">انسخ الملخص</button></div>';
+  $('#main').innerHTML=h;
+}
+
+/* ============ الشيتات ============ */
+function openSheet(html){$('#sheet').innerHTML=html;$('#sheetbg').style.display='flex'}
+function closeSheet(){$('#sheetbg').style.display='none';$('#sheet').innerHTML=''}
+let D=null;
+function openAdd(text){
+  const d=buildDraft(text||'');
+  D={d:d,kcal:draftKcal(d),sug:draftSug(d)};
+  openSheet('<h2 style="margin-top:0">ضيف أكلة أو مشروب</h2>'
+    +'<input id="qt" placeholder="مثال: قهوة بسكرتين" value="'+esc(d.raw)+'">'
+    +'<div id="prev"></div><div id="ctrl"></div>'
+    +'<div class="row" style="margin-top:12px"><button class="p" style="flex:2" data-a="save">سجّلها</button>'
+    +'<button class="s" data-a="close" style="flex:1">إلغاء</button></div>'
+    +'<div class="sm" style="margin-top:10px;line-height:1.7">اكتب زي ما بتتكلم: «شاي بلبن ملعقة ونص سكر» أو «قهوة بسكرتين» أو «رغيفين عيش وفول». ولو الحاجة مش موجودة اكتب كالوريها بنفسك.</div>');
+  refreshPrev();
+  const i=$('#qt'); if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}}
+}
+function refreshPrev(){
+  if(!D)return;
+  const d=D.d;
+  let p='<div class="prev"><div class="ttl">'+d.em+' '+esc(d.name)+' <span class="tag">'+g1(d.qty)+' '+esc(d.unit)+'</span>';
+  if(d.sp>0)p+='<span class="tag o">سكر '+g1(d.sp)+' ملعقة</span>';
+  p+='</div>';
+  const lines=[];
+  if(d.baseKcal)lines.push('الأساس: '+n0(d.baseKcal)+' كالوري × '+g1(d.qty));
+  if(d.sp>0)lines.push('السكر: '+g1(d.sp)+' ملعقة = '+g1(d.sp*SPOON_G)+' جم = '+n0(d.sp*SPOON_KCAL)+' كالوري');
+  if(d.note)lines.push(d.note);
+  p+='<div class="line">'+lines.join('<br>')+'</div>';
+  p+='<div class="tot">'+n0(D.kcal)+' كالوري · سكر '+g1(D.sug)+' جم</div></div>';
+  $('#prev').innerHTML=p;
+  let c='<div class="row" style="justify-content:space-between;margin-top:6px"><span class="sm">الكمية</span>'
+   +'<div class="step"><button data-a="qp">+</button><b>'+g1(d.qty)+'</b><button data-a="qm">−</button></div></div>';
+  c+='<div class="row" style="justify-content:space-between;margin-top:8px"><span class="sm">سكر (ملعقة)</span>'
+   +'<div class="step"><button data-a="sp">+</button><b>'+g1(d.sp)+'</b><button data-a="sm">−</button></div></div>';
+  c+='<div class="row" style="gap:8px;margin-top:8px"><div style="flex:1"><label class="l">كالوري</label><input id="kk" inputmode="numeric" value="'+Math.round(D.kcal)+'"></div>'
+   +'<div style="flex:1"><label class="l">سكر (جم)</label><input id="ss" inputmode="decimal" value="'+g1(D.sug)+'"></div></div>';
+  $('#ctrl').innerHTML=c;
+}
+function recalc(){const d=D.d;D.kcal=draftKcal(d);D.sug=draftSug(d)}
+function dbCat(name){const it=DB.find(x=>x.name===name);return it?it.cat:(S.custom.some(c=>c.name===name)?'اللي كتبته':'أخرى')}
+function saveDraft(){
+  const d=D.d, date=today();
+  if(!S.log[date])S.log[date]=[];
+  S.log[date].push({name:d.name,em:d.em,unit:d.unit,qty:Math.round(d.qty*100)/100,kcal:Math.round(D.kcal),
+    sug:Math.round(D.sug*10)/10,sp:d.sp,tag:d.tag||'',cat:dbCat(d.name),t:new Date().toTimeString().slice(0,5)});
+  if(!d.ok&&d.name&&D.kcal>0&&!S.custom.some(c=>norm(c.name)===norm(d.name))){
+    S.custom.push({name:d.name,kcal:Math.round(D.kcal),sug:Math.round(D.sug)});
+  }
+  save();closeSheet();render();
+  const t=totals(date), rem=goalFor(date)-t.kcal;
+  toast('اتسجلت ✅ '+(rem>=0?('الباقي '+n0(rem)+' كالوري'):('عدّيت هدفك بـ '+n0(-rem)))+' — '+encLine(t.count));
+}
+function settingsSheet(){
+  openSheet('<h2 style="margin-top:0">الإعدادات</h2>'
+    +'<label class="l">هدف الكالوري في اليوم</label><input id="g1" inputmode="numeric" value="'+S.goal+'">'
+    +'<div class="row" style="gap:8px"><div style="flex:1"><label class="l">سكر مثالي (جم)</label><input id="g2" inputmode="numeric" value="'+S.ideal+'"></div>'
+    +'<div style="flex:1"><label class="l">سكر أقصى (جم)</label><input id="g3" inputmode="numeric" value="'+S.max+'"></div></div>'
+    +'<label class="l">لو عدّيت هدف يوم، الزيادة تتحسب على اليوم اللي بعده؟</label>'
+    +'<select id="g4"><option value="1"'+(S.carry?' selected':'')+'>أيوه، تتخصم من بكرة</option><option value="0"'+(!S.carry?' selected':'')+'>لأ، كل يوم لوحده</option></select>'
+    +'<button class="p" style="margin-top:12px" data-a="saveset">حفظ</button>'
+    +'<h3>النسخ الاحتياطي</h3>'
+    +'<div class="row" style="gap:8px"><button class="s" style="flex:1" data-a="backup">حفظ نسخة</button>'
+    +'<label class="s" style="flex:1;text-align:center">استرجاع<input id="imp" type="file" accept=".json" hidden></label></div>'
+    +'<p class="sm">كل حاجة محفوظة على الموبايل ده في المتصفح. خد نسخة من وقت للتاني.</p>'
+    +'<button class="d" style="width:100%;margin-top:6px" data-a="resetday">امسح تسجيل النهارده</button>'
+    +'<button class="s" style="width:100%;margin-top:8px" data-a="close">إغلاق</button>');
+  const imp=$('#imp');
+  if(imp)imp.addEventListener('change',ev=>{
+    const f=ev.target.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.log)throw 0;S=o;load2();save();closeSheet();render();toast('اترجعت النسخة ✅')}catch(_){toast('الملف مش صح')}};
+    r.readAsText(f);
+  });
+}
+function load2(){S.log=S.log||{};S.custom=S.custom||[];if(!S.plan)S.plan={start:today(),spoons:1.5,step:0.25}}
+function planSheet(){
+  openSheet('<h2 style="margin-top:0">خطة تخفيف السكر</h2>'
+    +'<label class="l">بدأت بكام ملعقة في الكوباية؟</label><input id="p1" inputmode="decimal" value="'+g1(S.plan.spoons)+'">'
+    +'<label class="l">تنزّل كام كل أسبوع؟</label><input id="p2" inputmode="decimal" value="'+g1(S.plan.step)+'">'
+    +'<label class="l">تاريخ البداية</label><input id="p3" type="date" value="'+planStart()+'">'
+    +'<button class="p" style="margin-top:12px" data-a="saveplan">حفظ الخطة</button>'
+    +'<button class="s" style="width:100%;margin-top:8px" data-a="close">إغلاق</button>');
+}
+
+/* ============ الأحداث ============ */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-a]');
+  if(!el)return;
+  const a=el.dataset.a;
+  if(a==='tab'){TAB=el.dataset.t;closeSheet();render();return}
+  if(a==='add'){openAdd('');return}
+  if(a==='close'){closeSheet();return}
+  if(a==='settings'){settingsSheet();return}
+  if(a==='planedit'){planSheet();return}
+  if(a==='quick'){openAdd(el.dataset.x);return}
+  if(a==='pick'){const it=DB.find(x=>x.id===el.dataset.id);if(it)openAdd(it.name);return}
+  if(a==='cat'){LCAT=el.dataset.c;lib();return}
+  if(a==='day'){LD=el.dataset.d;log();return}
+  if(a==='del'){
+    const d=el.dataset.d, i=+el.dataset.i;
+    if(S.log[d]){S.log[d].splice(i,1);if(!S.log[d].length)delete S.log[d];save();render();toast('اتشالت')}
+    return;
+  }
+  if(a==='qp'){D.d.qty=Math.min(30,Math.round((D.d.qty+1)*100)/100);recalc();refreshPrev();return}
+  if(a==='qm'){D.d.qty=Math.max(0.25,Math.round((D.d.qty-0.25)*100)/100);recalc();refreshPrev();return}
+  if(a==='sp'){D.d.sp=Math.round((D.d.sp+0.25)*100)/100;recalc();refreshPrev();return}
+  if(a==='sm'){D.d.sp=Math.max(0,Math.round((D.d.sp-0.25)*100)/100);recalc();refreshPrev();return}
+  if(a==='save'){saveDraft();return}
+  if(a==='copy'){copyText(sumText(today()));return}
+  if(a==='saveset'){
+    S.goal=Math.max(500,+$('#g1').value||DEFGOAL);
+    S.ideal=Math.max(0,+$('#g2').value||DEFIDEAL);
+    S.max=Math.max(S.ideal,+$('#g3').value||DEFMAX);
+    S.carry=$('#g4').value==='1';
+    save();closeSheet();render();toast('اتحفظ ✅');return;
+  }
+  if(a==='saveplan'){
+    S.plan.spoons=Math.max(0.25,+$('#p1').value||1.5);
+    S.plan.step=Math.max(0.25,+$('#p2').value||0.25);
+    const dt=$('#p3').value;
+    if(dt)S.plan.start=dt;
+    save();closeSheet();render();toast('الخطة اتظبطت ✅');return;
+  }
+  if(a==='backup'){
+    const b=new Blob([JSON.stringify(S)],{type:'application/json'});
+    const u=URL.createObjectURL(b), link=document.createElement('a');
+    link.href=u;link.download='akl-backup-'+today()+'.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);toast('النسخة اتنزلت ✅');return;
+  }
+  if(a==='resetday'){
+    if(confirm('تمسح كل تسجيل النهارده؟')){delete S.log[today()];save();closeSheet();render();toast('اتمسح')}
+    return;
+  }
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.id==='qt'){
+    D.d=buildDraft(t.value);
+    D.kcal=draftKcal(D.d);D.sug=draftSug(D.d);
+    refreshPrev();return;
+  }
+  if(t.id==='kk'){const v=parseFloat(t.value);if(!isNaN(v)){D.kcal=Math.max(0,v);const s=$('#ss');if(s)D.sug=Math.max(0,parseFloat(s.value)||0)}return}
+  if(t.id==='ss'){const v=parseFloat(t.value);if(!isNaN(v)){D.sug=Math.max(0,v);const k=$('#kk');if(k)D.kcal=Math.max(0,parseFloat(k.value)||0)}return}
+});
+function copyText(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast('الملخص اتنسخ ✅'),()=>fallbackCopy(txt));
+  }else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('الملخص اتنسخ ✅')}catch(_){toast('مش عارف أنسخ، اختار النص بإيدك')}
+  document.body.removeChild(ta);
+}
+$('#sheetbg').addEventListener('click',ev=>{if(ev.target.id==='sheetbg')closeSheet()});
+
+/* ============ البداية ============ */
+load();
+if(!S.plan.start){S.plan.start=today();save()}
+render();
+</script>
+</body>
+</html>
